@@ -1,0 +1,4 @@
+.config/
+.bash_history
+*.txt
+__pycache__/

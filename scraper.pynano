@@ -1,0 +1,25 @@
+import requests
+from bs4 import BeautifulSoup
+import time
+
+# Website to scrape
+url = "https://example.com"
+
+# Get the website content
+response = requests.get(url)
+
+# Parse the HTML
+soup = BeautifulSoup(response.text, "html.parser")
+
+# Get page title
+title = soup.title.text
+
+# Get all paragraphs
+paragraphs = soup.find_all("p")
+
+print("PAGE TITLE:")
+print(title)
+print("\nPARAGRAPHS:\n")
+
+for p in paragraphs:
+    print(p.text)

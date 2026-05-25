@@ -53,8 +53,8 @@ def analyze(text):
         category = "🏛 POLITICS"
     elif any(w in t for w in tech):
         category = "💻 TECH"
-    elif any(w in t for w in nigeria):
-        category = "🇳🇬 NIGERIA"
+    elif any(w in t.lower() for w in ["nigeria", "nigerian"]):
+    category = "🇳🇬 NIGERIA"
     else:
         category = "🌍 WORLD"
 
@@ -100,7 +100,7 @@ while True:
                 sent_news.add(news)
                 daily_digest.append(msg)
 
-    send_message("⏳ Next update in 1 hour...")
+    send_message("⏳ Next update in 5 min...")
 
     # keep memory clean (avoid crash)
     if len(sent_news) > 200:
